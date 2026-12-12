@@ -16,7 +16,7 @@ for v in grath:
     print(f"{v}: {grath[v]}")
 
 
-def bfs_path(graph: dict[str, list[str]], start: str, end: str):
+def shortest_path(graph: dict[str, list[str]], start: str, end: str):
     """Кратчайший маршрут от start до end или None, если пути нет."""
     if start == end:
         return [start]
@@ -34,19 +34,19 @@ def bfs_path(graph: dict[str, list[str]], start: str, end: str):
                     return list(reversed(route))
                 queue.append(nb)
     return None
-put_in = bfs_path(grath, 'A', 'F')
-print(f'Кратчайший путь от от операции A до операции F: {" → ".join(put_in)}')
+put_in = shortest_path(grath, 'A', 'F')
+print(f'Кратчайший путь от операции A до операции F: {" → ".join(put_in)}')
 print(f'Количество переходов: {len(put_in)-1}')
 
 
 """Проверить существование маршрута от операции A до операции G"""
-if bfs_path(grath, 'A', 'G'):
+if shortest_path(grath, 'A', 'G'):
     print('Путь от A до G существует')
 else:
     print('Путь от A до G не существует')
 
 """Проверить существование маршрута от операции F до операции A."""
-if bfs_path(grath, 'F', 'A'):
+if shortest_path(grath, 'F', 'A'):
     print('Путь от F до A существует')
 else:
     print('Путь от F до A не существует')

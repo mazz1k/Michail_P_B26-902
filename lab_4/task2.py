@@ -62,7 +62,7 @@ class BST:
         return 1 + max(self._height(node.left), self._height(node.right))
 
 
-print("=== Задание 2 ===")
+
 keys = [40, 20, 60, 10, 30, 50, 70, 25]
 
 bst1 = BST()

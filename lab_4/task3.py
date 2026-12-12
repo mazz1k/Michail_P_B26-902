@@ -28,13 +28,14 @@ for a in vertices:
             con.append('0')
     print(a, ' '.join(con))
 
-"""количество вхождений в b"""
-out = sum(1 for a, b in edges if b == 'B')
-print(f'Входят из B: {len(grath["B"])}, Выходят из B: {out}')
+"""Количество входящих и исходящих рёбер вершины B"""
+in_degree = sum(1 for _, end in edges if end == "B")
+out_degree = len(grath["B"])
+print(f"Входящие рёбра B: {in_degree}, исходящие рёбра B: {out_degree}")
 
 """изолированные вершины"""
 ver = [v for v in vertices if sum(1 for a,b in edges if a == v or b == v) == 0]
-print(f'Изолированные вершины: {''.join(ver)}')
+print(f"Изолированные вершины: {''.join(ver)}")
 
 
 """Поиск цикла"""
