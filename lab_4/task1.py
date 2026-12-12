@@ -9,7 +9,7 @@ tree = {
 "Склад сырья": [],
 "Бухгалтерия": [],
 }
-def get_leaves(tree, keys, leaves):
+def get_leaves(tree: dict[str, list[str]], keys: list[str], leaves: list[str]):
     """рекурсивный поиск листьев"""
     if keys == []:
         return leaves
@@ -18,11 +18,10 @@ def get_leaves(tree, keys, leaves):
         leaves.append(key)
     return get_leaves(tree, keys[1:], leaves)
 
+print(get_leaves(tree, list(tree), []))
 
-print(get_leaves(tree))
 
-
-def tree_height(tree, node):
+def tree_height(tree: dict[str, list[str]], node: str):
     height = 0
 
     for child in tree[node]:
@@ -35,7 +34,7 @@ print(tree_height(tree, "Предприятие"))
 
 
 
-def find_path(tree, node, target):
+def find_path(tree: dict[str, list[str]], node: str, target: str):
     if node == target:
         return [node]
 

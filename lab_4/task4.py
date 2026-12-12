@@ -16,7 +16,7 @@ for v in grath:
     print(f"{v}: {grath[v]}")
 
 
-def bfs_path(graph, start, end):
+def bfs_path(graph: dict[str, list[str]], start: str, end: str):
     """Кратчайший маршрут от start до end или None, если пути нет."""
     if start == end:
         return [start]

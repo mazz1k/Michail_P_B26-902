@@ -38,7 +38,7 @@ print(f'Изолированные вершины: {''.join(ver)}')
 
 
 """Поиск цикла"""
-def bfs_path(graph, start, end):
+def bfs_path(graph: dict[str, list[str]], start: str, end: str):
     """Кратчайший маршрут от start до end или None, если пути нет."""
     if start == end:
         return [start]
@@ -57,7 +57,7 @@ def bfs_path(graph, start, end):
                 queue.append(nb)
     return None
 
-def has_cycle(graph):
+def has_cycle(graph: dict[str, list[str]]):
     """Ищет цикл в ориентированном графе. Возвращает пример или None."""
     for u, adj in graph.items():
         for v in adj:                     # ребро u → v

@@ -1,7 +1,10 @@
+from typing import Optional
+
+
 class BSTNode:
     """Узел дерева: хранит ключ и ссылки на левого и правого потомка."""
 
-    def __init__(self, key):
+    def __init__(self, key: int):
         self.key = key
         self.left = None   # потомок со ключом меньше
         self.right = None  # потомок со ключом больше
@@ -13,7 +16,7 @@ class BST:
     def __init__(self):
         self.root = None
 
-    def insert(self, key):
+    def insert(self, key: int):
         """Добавляет ключ с сохранением свойства BST:
         слева меньше, справа больше."""
         new_node = BSTNode(key)
@@ -35,7 +38,7 @@ class BST:
             else:
                 return  # такой идентификатор уже есть (они уникальны)
 
-    def search(self, key):
+    def search(self, key: int):
         """Ищет ключ. Возвращает (найден_ли, список посещённых узлов)."""
         path = []
         current = self.root
@@ -53,7 +56,7 @@ class BST:
         """Высота дерева в рёбрах. У пустого дерева -1, у одного узла 0."""
         return self._height(self.root)
 
-    def _height(self, node):
+    def _height(self, node: Optional[BSTNode]):
         if node is None:
             return -1
         return 1 + max(self._height(node.left), self._height(node.right))
